@@ -13,6 +13,9 @@ def calcular_total(itens, desconto_percentual=0):
         for preco_unitario, quantidade in itens
     )
 
-    total = subtotal - desconto_percentual
+    porcentagem_de_desconto = desconto_percentual / 100
+    desconto = subtotal * porcentagem_de_desconto
+
+    total = subtotal - desconto
     #teste
     return round(total, 2)
