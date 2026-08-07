@@ -1,3 +1,6 @@
+from cupom import obter_desconto_do_cupom
+
+
 def calcular_total(itens, desconto_percentual=0, cupom=None):
     """
     Calcula o total de uma compra.
@@ -12,9 +15,7 @@ def calcular_total(itens, desconto_percentual=0, cupom=None):
         preco_unitario * quantidade
         for preco_unitario, quantidade in itens
     )
-    
+
     desconto_total = desconto_percentual + obter_desconto_do_cupom(cupom)
-    desconto_total = min(descontototal, 100)
-    total = subtotal * ( 1 - desconto_total / 100)
-    #teste
-    return round(total, 2)
+
+    return subtotal * (1 - desconto_total / 100)
